@@ -162,7 +162,7 @@ These are handled in the firmware and can't be remapped:
 
 Every other combo is yours to map in DroidNet.
 
-**Holo aim** is off until you set `SHADOW_HOLO_AIM_ROUTE` in `include/config.h` to the WCB route of your holoprojector board, which needs the [DroidNet-FlthyHPs](https://github.com/travisccook/DroidNet-FlthyHPs) firmware. With it on, holding L1 on the dome controller stops the dome and the stick aims the front holo; let go and the stick turns the dome again once it has been back to the middle. See [`WIPDocs/HOLO_AIM_DESIGN.md`](WIPDocs/HOLO_AIM_DESIGN.md). It hasn't been run on a droid yet.
+**Holo aim** is off until you set `SHADOW_HOLO_AIM_ROUTE` in `include/config.h` to the WCB route of your holoprojector board, which needs the [DroidNet-FlthyHPs](https://github.com/travisccook/DroidNet-FlthyHPs) firmware. With it on, holding L1 on the dome controller stops the dome and the stick aims the front holo; let go and the stick turns the dome again once it has been back to the middle. Step by step: [`WIPDocs/HOLO_AIM_ENABLE_GUIDE.md`](WIPDocs/HOLO_AIM_ENABLE_GUIDE.md); design: [`WIPDocs/HOLO_AIM_DESIGN.md`](WIPDocs/HOLO_AIM_DESIGN.md). It hasn't been run on a droid yet.
 
 ## Safety
 

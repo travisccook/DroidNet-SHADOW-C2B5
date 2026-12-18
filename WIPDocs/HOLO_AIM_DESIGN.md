@@ -9,7 +9,7 @@ L1 + L3 centers it), so the stick is the same idea without steps.
 
 The holo board's side, the wire format in full and the bench list are in DroidNet-FlthyHPs:
 [`docs/superpowers/specs/2026-12-12-holo-joystick-follow-design.md`](https://github.com/travisccook/DroidNet-FlthyHPs/blob/main/docs/superpowers/specs/2026-12-12-holo-joystick-follow-design.md).
-This note covers SHADOW.
+This note covers SHADOW. To switch it on: [`HOLO_AIM_ENABLE_GUIDE.md`](HOLO_AIM_ENABLE_GUIDE.md).
 
 ## What the operator sees
 
@@ -111,3 +111,5 @@ sums are arithmetic on separate measurements; no suite measures a whole pass wit
 - The route for C2-B5's holo board isn't set: it needs the WCB and port the board is wired to.
 - Rear and top holos (the board takes `R107` and `T107`; SHADOW only sends `F`).
 - A way to set the route, or switch aim off, from DroidNet without reflashing.
+- Done on the holo board's side (2026-12-18): its positions and aim directions are set from DroidNet's
+  Flthy tab without a reflash (DroidNet-FlthyHPs, saved calibration).
