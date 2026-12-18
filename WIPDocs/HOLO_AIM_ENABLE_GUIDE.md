@@ -1,8 +1,9 @@
-# Turning holo aim on
+# Setting up holo aim
 
-Holo aim is in both firmwares but **off** in SHADOW until you give it the holoprojector board's WCB
-route. It has never run on the droid, so treat the first session as a bench test: dome off the droid
-or the holo free to move, and a hand near the power switch.
+Holo aim needs the holoprojector board's WCB route in SHADOW's firmware. The repository has C2-B5's
+(`";W6,"`, the holo board on the mesh as device 6), where it has worked since 2026-12-18. On another
+droid, set your own route, and treat the first session as a bench test: wheels off the ground, the
+holo free to move, and a hand near the power switch.
 
 What it does, and why, is in [`HOLO_AIM_DESIGN.md`](HOLO_AIM_DESIGN.md).
 
@@ -14,7 +15,7 @@ What it does, and why, is in [`HOLO_AIM_DESIGN.md`](HOLO_AIM_DESIGN.md).
 
   | The holo board is                                  | Route      |
   | -------------------------------------------------- | ---------- |
-  | the ESP32 build, on the mesh as device 20          | `";W20,"`  |
+  | the ESP32 build, on the mesh as device 6 (C2-B5)   | `";W6,"`   |
   | the ESP32 build, on the mesh as device `<id>`      | `";W<id>,"` |
   | wired to serial port 3 of WCB 2                    | `";W2;S3"` |
   | wired to serial port 4 of WCB 1                    | `";S4"`    |
@@ -27,18 +28,20 @@ What it does, and why, is in [`HOLO_AIM_DESIGN.md`](HOLO_AIM_DESIGN.md).
 1. **Flash the holo board first.** ESP32 build: `pio run -e FlthyHPs-qtpys3 -t upload` in
    DroidNet-FlthyHPs (its README, "Building, flashing and the mesh"). Check it joined:
    `?WDP,LIST` on any WCB lists `FlthyHPs`.
-2. **Check the route by hand before SHADOW uses it.** From the Booster's WCB tab send the route and a
-   preset, for example `;W20,F1011` (front holo to Center) then `;W20,F1013` (Left). The holo must
+2. **Calibrate the front holo** on the Booster's Flthy tab, at least Center and the four sides. Aim
+   moves between the nine saved positions, so it can only point as well as they do.
+3. **Check the route by hand before SHADOW uses it.** From the Booster's WCB tab send the route and a
+   preset, for example `;W6,F1011` (front holo to Center) then `;W6,F1013` (Left). The holo must
    move. If it doesn't, the route is wrong or the board isn't on the mesh; fix that first.
-3. **Set the route in SHADOW.** In `include/config.h`:
+4. **Set the route in SHADOW.** In `include/config.h`:
 
    ```c
-   #define SHADOW_HOLO_AIM_ROUTE ";W20,"
+   #define SHADOW_HOLO_AIM_ROUTE ";W6,"
    ```
 
    The build refuses a route that is bare, longer than 12 characters, or holds a space, `^` or `;T`.
-4. **Build and flash SHADOW:** `pio run -t upload` (for a release `.hex`, `scripts/build_release.sh`).
-5. **Try it.** Hold L1 on the dome controller and move its stick: the front holo follows and the dome
+5. **Build and flash SHADOW:** `pio run -t upload` (for a release `.hex`, `scripts/build_release.sh`).
+6. **Try it.** Hold L1 on the dome controller and move its stick: the front holo follows and the dome
    stays still. Let go of L1 and center the stick: the stick turns the dome again.
 
 ## First-session checks
@@ -65,7 +68,7 @@ The holo board needs no change.
 
 | What you see                                   | Likely cause                                                  |
 | ---------------------------------------------- | ------------------------------------------------------------- |
-| Dome stops with L1 held, holo doesn't move     | Wrong route, or the board lacks the aim command (step 2)      |
+| Dome stops with L1 held, holo doesn't move     | Wrong route, or the board lacks the aim command (step 3)      |
 | Holo jumps instead of following                | Lines are being lost: check the mesh link (`?WDP,LIST`, RSSI) |
 | Holo lags the stick                            | Route too long: put the board on the mesh or on WCB 1         |
 | L1 + stick still turns the dome                | SHADOW was built with the route `""`                          |

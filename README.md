@@ -158,11 +158,27 @@ These are handled in the firmware and can't be remapped:
 | L2 + ✕ / L2 + ○                     | Dome automation off / on                            |
 | L2 + stick (foot)                   | Turns the dome when no dome controller is connected |
 | L1 or L2 held                       | Stops the foot motors                               |
-| Dome L1 + stick                     | Aims the front holoprojector (when holo aim is on)  |
+| Dome L1 + stick                     | Aims the front holoprojector ([holo aim](#holo-aim-the-dome-stick-steers-the-front-holo)) |
 
 Every other combo is yours to map in DroidNet.
 
-**Holo aim** is off until you set `SHADOW_HOLO_AIM_ROUTE` in `include/config.h` to the WCB route of your holoprojector board, which needs the [DroidNet-FlthyHPs](https://github.com/travisccook/DroidNet-FlthyHPs) firmware. With it on, holding L1 on the dome controller stops the dome and the stick aims the front holo; let go and the stick turns the dome again once it has been back to the middle. Step by step: [`WIPDocs/HOLO_AIM_ENABLE_GUIDE.md`](WIPDocs/HOLO_AIM_ENABLE_GUIDE.md); design: [`WIPDocs/HOLO_AIM_DESIGN.md`](WIPDocs/HOLO_AIM_DESIGN.md). It hasn't been run on a droid yet.
+### Holo aim: the dome stick steers the front holo
+
+Hold **L1** on the dome controller and move its stick: the front holoprojector follows it, smoothly, instead of stepping between presets.
+
+| Dome controller                    | What happens                                                 |
+| ---------------------------------- | ------------------------------------------------------------ |
+| L1 held, stick still               | The dome stops. The holo stays where it is.                  |
+| L1 held, stick moved               | The front holo follows the stick. The dome stays still.      |
+| L1 + a direction, L3 or PS         | That combo's command runs, as always, and ends the aim.      |
+| L1 let go, stick centered          | The stick turns the dome again. The holo twitches again.     |
+| L1 let go, stick still pushed over | The dome waits until the stick has been back to the middle.  |
+
+It needs a holoprojector board running [DroidNet-FlthyHPs](https://github.com/travisccook/DroidNet-FlthyHPs), and only the front holo is aimed.
+
+**Set it for your droid before you build.** `SHADOW_HOLO_AIM_ROUTE` in `include/config.h` is how SHADOW's WCB reaches the holo board. It is set to `";W6,"`, C2-B5's holo board (mesh device 6). Change it to your board's route, or to `""` to turn holo aim off: L1 + the stick then turns the dome.
+
+The holo moves between its nine calibrated positions, so calibrate it first, on the DroidNet Signal Booster's **Flthy** tab. If it goes the wrong way on an axis, tick the swap box there. Step by step: [`WIPDocs/HOLO_AIM_ENABLE_GUIDE.md`](WIPDocs/HOLO_AIM_ENABLE_GUIDE.md); design: [`WIPDocs/HOLO_AIM_DESIGN.md`](WIPDocs/HOLO_AIM_DESIGN.md). First used on C2-B5 on 2026-12-18.
 
 ## Safety
 

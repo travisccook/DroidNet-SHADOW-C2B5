@@ -1,7 +1,8 @@
 # Holo aim: the dome stick aims the front holoprojector
 
-Date: 2026-12-18 · Status: **built and tested on the host and the emulated Mega. Never run on the
-droid. Off until `SHADOW_HOLO_AIM_ROUTE` is set.**
+Date: 2026-12-18 · Status: **in use on C2-B5 since 2026-12-18** (SHADOW `ab204f8`, the holo board on
+the mesh as device 6). Aiming was confirmed by its operator; the bench list has not been gone through
+item by item. `SHADOW_HOLO_AIM_ROUTE` is `";W6,"`; `""` turns it off.
 
 While L1 is held on the dome controller, that controller's stick aims the front holoprojector instead
 of turning the dome. Dome L1 was already the front holo's modifier (L1 + a direction is a holo preset,
