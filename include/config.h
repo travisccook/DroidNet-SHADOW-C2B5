@@ -47,6 +47,16 @@
 // holding them doesn't repeat. Every other combo fires at once, as always.
 #define SHADOW_LONG_PRESS_MS 600
 
+// Holo aim: while L1 is held on the dome controller, that controller's stick aims the front
+// holoprojector instead of turning the dome (WIPDocs/HOLO_AIM_DESIGN.md). This is how the WCB
+// reaches the holo board, put in front of every aim line:
+//   ";W2;S3"  the board is wired to serial port 3 of WCB 2
+//   ";S4"     it is on serial port 4 of SHADOW's own WCB
+//   ";W20"    it is on the mesh itself as device 20 (the ESP32 build of DroidNet-FlthyHPs)
+// "" turns holo aim off: L1 + the stick turns the dome, as it always did. The board needs a
+// DroidNet-FlthyHPs build with the aim command (F107/F108); an older one ignores the lines.
+#define SHADOW_HOLO_AIM_ROUTE ""
+
 // ---------------------------------------------------------------------------------------
 //                          PS3 Controller MAC Addresses
 // ---------------------------------------------------------------------------------------

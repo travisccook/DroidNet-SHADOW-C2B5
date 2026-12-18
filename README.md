@@ -158,8 +158,11 @@ These are handled in the firmware and can't be remapped:
 | L2 + ✕ / L2 + ○                     | Dome automation off / on                            |
 | L2 + stick (foot)                   | Turns the dome when no dome controller is connected |
 | L1 or L2 held                       | Stops the foot motors                               |
+| Dome L1 + stick                     | Aims the front holoprojector (when holo aim is on)  |
 
 Every other combo is yours to map in DroidNet.
+
+**Holo aim** is off until you set `SHADOW_HOLO_AIM_ROUTE` in `include/config.h` to the WCB route of your holoprojector board, which needs the [DroidNet-FlthyHPs](https://github.com/travisccook/DroidNet-FlthyHPs) firmware. With it on, holding L1 on the dome controller stops the dome and the stick aims the front holo; let go and the stick turns the dome again once it has been back to the middle. See [`WIPDocs/HOLO_AIM_DESIGN.md`](WIPDocs/HOLO_AIM_DESIGN.md). It hasn't been run on a droid yet.
 
 ## Safety
 
@@ -193,7 +196,7 @@ The mapping protocol also works on the USB port for bench testing: type `@SM DUM
 - `test/`: unit tests for the computer and for an emulated Mega
 - `tools/shadowmap/`: a reference DroidNet-side client and command line, and their tests
 - `docs/images/`: the screenshots in this README
-- `WIPDocs/`: design notes: the button map and `@SM` protocol, the allowed controllers, and the timing rules. Older plans, handoffs and the original SHADOW sketches are in the git history.
+- `WIPDocs/`: design notes: the button map and `@SM` protocol, the allowed controllers, the timing rules, and holo aim. Older plans, handoffs and the original SHADOW sketches are in the git history.
 
 ## Credits
 

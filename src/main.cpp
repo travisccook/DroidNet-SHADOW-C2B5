@@ -261,6 +261,14 @@ sm::Runtime mapRuntime(mapStore, mapProtocol, wcbTx, SHADOW_FW_VERSION, SHADOW_D
 sm::Runtime mapRuntime(mapStore, mapProtocol, wcbTx, nullptr, SHADOW_DOUBLE_TAP_MS, SHADOW_LONG_PRESS_MS);
 #endif
 
+// Holo aim: with L1 held on the dome controller its stick aims the front holoprojector
+// (sm::HoloAim, WIPDocs/HOLO_AIM_DESIGN.md). holoHoldsDomeStick is this pass's answer to "is the
+// dome stick the holo's?": while it is true domeDrive() reads the stick as centered.
+static_assert(sm::holoAimRouteOk(SHADOW_HOLO_AIM_ROUTE),
+              "SHADOW_HOLO_AIM_ROUTE: \"\" or a WCB route such as \";W2;S3\" (never bare, no ^, no ;T)");
+sm::HoloAim holoAim(wcbTx, SHADOW_HOLO_AIM_ROUTE);
+bool holoHoldsDomeStick = false;
+
 // The buttons that matter for the mapping, as a bitmask.
 uint16_t heldButtons(PS3BT *pad) {
     uint16_t held = 0;
@@ -290,6 +298,22 @@ uint16_t heldButtons(PS3BT *pad) {
 sm::PadState padState(PS3BT *pad) {
     const bool connected = pad->PS3NavigationConnected;
     return {connected, connected ? heldButtons(pad) : static_cast<uint16_t>(0)};
+}
+
+// Once a pass, before domeDrive(): who has the dome stick. A dome controller that is waiting for
+// a reconnect counts as gone, which ends an aim.
+void holoAimStick() {
+    sm::HoloAim::Stick stick = {false, false, false, 128, 128};
+    if (PS3NavDome->PS3NavigationConnected && !WaitingforReconnectDome) {
+        stick.connected = true;
+        stick.modifier = PS3NavDome->getButtonPress(L1);
+        stick.button = PS3NavDome->getButtonPress(UP) || PS3NavDome->getButtonPress(RIGHT) ||
+                       PS3NavDome->getButtonPress(DOWN) || PS3NavDome->getButtonPress(LEFT) ||
+                       PS3NavDome->getButtonPress(L3) || PS3NavDome->getButtonPress(PS);
+        stick.x = PS3NavDome->getAnalogHat(LeftHatX);
+        stick.y = PS3NavDome->getAnalogHat(LeftHatY);
+    }
+    holoHoldsDomeStick = holoAim.update(millis(), stick, joystickDomeDeadZoneRange);
 }
 
 // Button combos to WCB stored commands (see sm::Runtime for the repeat and double-tap timing).
@@ -748,7 +772,9 @@ void domeDrive() {
     int ps3NavControlSpeed = 0;
 
     if (PS3NavDome->PS3NavigationConnected && isDomeStickEnabled) {
-        ps3NavControlSpeed = ps3DomeDrive(PS3NavDome);
+        // Holo aim has the stick (L1 held, or just let go with the stick pushed over): the dome
+        // gets speed 0, which stops it if it was turning, and dome automation is left alone.
+        ps3NavControlSpeed = holoHoldsDomeStick ? 0 : ps3DomeDrive(PS3NavDome);
 
         domeRotationSpeed = ps3NavControlSpeed;
 
@@ -1473,11 +1499,15 @@ void loop() {
 
     checkRevoked();
     footMotorDrive();
+    holoAimStick();
     domeDrive();
     const bool fired = mappedButtons();
     toggleSettings();
     // Mapping edits from DroidNet (via the WCB) or the USB port, after the motors. Never blocks.
     serviceMapping(fired, false);
+    // Holo aim's line, if one is due: last, and not in a pass that fired a press or handled an
+    // @SM request. It goes out with the next pass's drain.
+    holoAim.send(millis(), !fired && mapRuntime.lastWork() != sm::Runtime::Work::Request);
     printOutput();
 
     // If dome automation is enabled - Call function
