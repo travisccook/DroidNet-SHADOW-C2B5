@@ -1,22 +1,22 @@
 # DroidNet-SHADOW-C2B5
 
-SHADOW firmware for an astromech's main controller (Arduino Mega ADK): PS3 Move Navigation controllers drive the feet and dome, and every other button combination runs a command you pick from DroidNet, live, while the droid runs.
+SHADOW firmware for an astromech's main controller (Arduino Mega ADK): PS3 Move Navigation controllers drive the feet and dome, and every other button combination runs a command you pick from the DroidNet Signal Booster, live, while the droid runs.
 
 > [!IMPORTANT]
-> **This only works with DroidNet and a WCB.** Every button SHADOW handles sends a stored command to a [Wireless Communication Board (WCB)](https://github.com/greghulette/Wireless_Communication_Board-WCB/wiki), and the SHADOW tab in [DroidNet Signal Booster](https://github.com/travisccook/DroidNetSignalBooster-releases) is how you see and change what each button does. Without a WCB the buttons go nowhere, and without DroidNet you're stuck with C2-B5's own button map and stored-command names. Standalone, it does you no good. If you aren't running DroidNet and a WCB, start with the original SHADOW or SHADOW+MD instead.
+> **This only works with the DroidNet Signal Booster and a WCB.** Every button SHADOW handles sends a stored command to a [Wireless Communication Board (WCB)](https://github.com/greghulette/Wireless_Communication_Board-WCB/wiki), and the SHADOW tab in [DroidNet Signal Booster](https://github.com/travisccook/DroidNetSignalBooster-releases) is how you see and change what each button does. Without a WCB the buttons go nowhere, and without the Signal Booster you're stuck with C2-B5's own button map and stored-command names. Standalone, it does you no good. If you aren't running the Signal Booster and a WCB, start with the original SHADOW or SHADOW+MD instead.
 >
 > **It's built for one purpose and one set of parts:** C2-B5's. That means an Arduino Mega ADK, PS3 Move Navigation controllers, a Sabertooth for the feet and a SyRen for the dome (both in packetized serial), and a WCB. This is not a flexible, multi-purpose sketch. There are no settings for other controllers, motor drivers, sound boards or dome systems, so using it with different parts means editing the code yourself.
 
 > [!WARNING]
 > **No warranty.** This firmware drives motors on a robot that people stand next to. It's shared as-is, the way the SHADOW community shared with us: it's up to you to wire it, test it and run your droid safely. See [LICENSE](LICENSE).
 
-## The SHADOW tab in DroidNet
+## The SHADOW tab in the Signal Booster
 
 These screenshots are from C2-B5's own Signal Booster.
 
-![DroidNet's SHADOW tab: the live link from DroidNet through WCB 1 to SHADOW, and the foot controller's combos with their double taps and long presses](docs/images/shadow-tab.png)
+![The Signal Booster's SHADOW tab: the live link from the Signal Booster through WCB 1 to SHADOW, and the foot controller's combos with their double taps and long presses](docs/images/shadow-tab.png)
 
-The link line at the top shows DroidNet reaching SHADOW through the WCB. Below it is the button map, one layer per held modifier. Click a combo to change it. The change goes to SHADOW straight away and is kept in its EEPROM, so it survives reboots and firmware uploads. The controllers stay connected the whole time.
+The link line at the top shows the Signal Booster reaching SHADOW through the WCB. Below it is the button map, one layer per held modifier. Click a combo to change it. The change goes to SHADOW straight away and is kept in its EEPROM, so it survives reboots and firmware uploads. The controllers stay connected the whole time.
 
 ![Changing a combo: its single tap, double tap and long press, and a search of the WCB's stored commands to pick a new one](docs/images/shadow-combo-editor.png)
 
@@ -29,11 +29,11 @@ The link line at the top shows DroidNet reaching SHADOW through the WCB. Below i
 ## What it does
 
 - **Drives the droid.** The foot controller's stick drives the feet through a Sabertooth (mixed mode). The dome controller's stick turns the dome through a SyRen. Both have ramping and deadzones, from SHADOW+MD.
-- **Turns every other combo into a WCB command.** A button, alone or with a modifier held (L1, L2, PS, ○ or ✕), on either controller, sends a WCB stored command: `;W1;C<key>` by default. Combos can also have a double tap and a long press (all but L3, the stick click), and any of them can be a raw command typed into DroidNet instead.
-- **Keeps the map in EEPROM.** DroidNet reads and changes it over the WCB link (SHADOW's `@SM` protocol). The built-in defaults are in [`src/default_mappings.cpp`](src/default_mappings.cpp).
-- **Announces itself** to the WCB every 25-30 seconds, so DroidNet can find it.
-- **Reports controller batteries** (OK, LOW or CRIT) to DroidNet.
-- **Stops the motors** when a controller drops or sends bad data, and accepts only the controllers you've allowed (from DroidNet's Serial tab, or built in).
+- **Turns every other combo into a WCB command.** A button, alone or with a modifier held (L1, L2, PS, ○ or ✕), on either controller, sends a WCB stored command: `;W1;C<key>` by default. Combos can also have a double tap and a long press (all but L3, the stick click), and any of them can be a raw command typed into the Signal Booster instead.
+- **Keeps the map in EEPROM.** The Signal Booster reads and changes it over the WCB link (SHADOW's `@SM` protocol). The built-in defaults are in [`src/default_mappings.cpp`](src/default_mappings.cpp).
+- **Announces itself** to the WCB every 25-30 seconds, so the Signal Booster can find it.
+- **Reports controller batteries** (OK, LOW or CRIT) to the Signal Booster.
+- **Stops the motors** when a controller drops or sends bad data, and accepts only the controllers you've allowed (from the Signal Booster's Serial tab, or built in).
 
 ## What you need
 
@@ -45,7 +45,7 @@ This is the only hardware the firmware supports. Anything different, such as ano
 - **Motor drivers:** a [Sabertooth 2x32](https://www.dimensionengineering.com/products/sabertooth2x32) or 2x25 for the feet and a [SyRen 10](https://www.dimensionengineering.com/products/syren10) for the dome, both in packetized serial.
 - **A WCB** running firmware 6.2.1 or later (for the device announce), plugged into the Signal Booster by USB.
 - **DroidNet Signal Booster** with the SHADOW tab. Use the newest release: double taps, long presses and raw commands each need a recent one.
-- **[PlatformIO](https://platformio.org/platformio-ide)**, only if you build the firmware yourself: VS Code with the PlatformIO extension, or the `pio` command line. This is not an Arduino IDE sketch. To flash a release, DroidNet is all you need.
+- **[PlatformIO](https://platformio.org/platformio-ide)**, only if you build the firmware yourself: VS Code with the PlatformIO extension, or the `pio` command line. This is not an Arduino IDE sketch. To flash a release, the Signal Booster is all you need.
 
 ## Wiring
 
@@ -67,8 +67,8 @@ This is the only hardware the firmware supports. Anything different, such as ano
 
 | Mega ADK      | Connects to                                  | Notes                                                                                 |
 | ------------- | -------------------------------------------- | ------------------------------------------------------------------------------------- |
-| TX1, pin 18   | RX of one WCB S-port (S1-S5)                 | Commands to the WCB and replies to DroidNet. 9600 baud.                               |
-| RX1, pin 19   | TX of the same S-port                        | DroidNet's mapping requests arrive here.                                              |
+| TX1, pin 18   | RX of one WCB S-port (S1-S5)                 | Commands to the WCB and replies to the Signal Booster. 9600 baud.                               |
+| RX1, pin 19   | TX of the same S-port                        | The Signal Booster's mapping requests arrive here.                                              |
 | GND           | WCB GND                                      | A common ground is required.                                                          |
 | TX2, pin 16   | Sabertooth S1 and SyRen S1, on the same wire | Packetized serial at 9600 baud. Sabertooth is address 128, SyRen 129. RX2 isn't used. |
 | GND           | Sabertooth 0V and SyRen 0V                   |                                                                                       |
@@ -79,7 +79,7 @@ This is the only hardware the firmware supports. Anything different, such as ano
 
 - Leave the S-port at 9600 baud (`?BAUD,Sx,9600`, where `x` is the port number).
 - Optionally turn off broadcast output to SHADOW's port (`?BCAST,OUT,Sx,OFF`), since SHADOW ignores mesh broadcasts anyway. See the WCB wiki's [Broadcast](https://github.com/greghulette/Wireless_Communication_Board-WCB/wiki/Broadcast) page.
-- Every button runs a stored command on WCB 1 by default. DroidNet can change that prefix (**Route & command format** in the SHADOW tab).
+- Every button runs a stored command on WCB 1 by default. The Signal Booster can change that prefix (**Route & command format** in the SHADOW tab).
 
 **Motor driver DIP switches**, as SHADOW+MD has always used them:
 
@@ -96,12 +96,12 @@ Check your driver's manual before you power up: on a Sabertooth 2x32, switch 3 a
 
 ### 1. Put the firmware on SHADOW
 
-**With DroidNet (no tools on your computer):**
+**With the Signal Booster (no tools on your computer):**
 
 1. Download `SHADOWC2B5_<commit>.hex` from the newest [release](https://github.com/travisccook/DroidNet-SHADOW-C2B5/releases).
 2. Turn off the motor power (or E-stop it) and put the drive wheels up: flashing resets the Mega.
 3. Plug SHADOW's USB (the Mega's USB-B port) into the Signal Booster.
-4. In DroidNet's **Firmware** tab, pick the Mega as the device, choose the `.hex`, set Board Type to **Arduino Mega**, and click **Flash Firmware**. Don't use Auto-detect: it probes other serial ports on the Booster. DroidNet keeps SHADOW's EEPROM, so a button map and controller list already there survive.
+4. In the Signal Booster's **Firmware** tab, pick the Mega as the device, choose the `.hex`, set Board Type to **Arduino Mega**, and click **Flash Firmware**. Don't use Auto-detect: it probes other serial ports on the Booster. The Signal Booster keeps SHADOW's EEPROM, so a button map and controller list already there survive.
 
 **Or build it yourself** with PlatformIO (VS Code, or `pio` from the repository root): `pio run -t upload`. To build your controllers' addresses in, copy `include/controller_macs.example.h` to `include/controller_macs.h` and fill it in; without it, you allow them in step 3 like everyone else.
 
@@ -117,7 +117,7 @@ SHADOW pairs controllers the way SHADOW always has, through the USB Host Shield 
 
 SHADOW drops any controller it doesn't know and stops the motors. To allow one:
 
-1. In DroidNet's **Serial** tab, pick SHADOW's USB port (the Mega), set 115200 baud and click **Connect**. Connecting resets SHADOW; that's expected.
+1. In the Signal Booster's **Serial** tab, pick SHADOW's USB port (the Mega), set 115200 baud and click **Connect**. Connecting resets SHADOW; that's expected.
 2. Press PS on the foot controller. SHADOW refuses it and shows its address:
    ```
    @SM REFUSED F 00:1A:2B:3C:4D:05 *…
@@ -138,14 +138,14 @@ The slots are `F` (foot), `D` (dome), `F2` and `D2` (a backup for each). `@SM MA
 2. Power up and press PS on the foot controller. Its light comes on when SHADOW accepts it.
 3. Check the drive and the dome gently before you put the droid on the floor.
 
-### 5. Connect DroidNet
+### 5. Connect the Signal Booster
 
 1. Set up the WCB that SHADOW is wired to as an always-on WCB listener on the Signal Booster (**Config → Features → WCB Boards**).
 2. Turn on **Config → Optional Features → SHADOW Button Map**. A **SHADOW** tab appears.
-3. In the SHADOW tab, click **Find SHADOW**, then **Save**. DroidNet asks the WCB which devices have announced themselves and fills in the WCB and S-port. The link line then reads, for example, `DroidNet → WCB 1 → S2 → SHADOW fw 561ed88`, marked **Live**.
+3. In the SHADOW tab, click **Find SHADOW**, then **Save**. The Signal Booster asks the WCB which devices have announced themselves and fills in the WCB and S-port. The link line then reads, for example, `DroidNet → WCB 1 → S2 → SHADOW fw 561ed88`, marked **Live**.
 4. Click any combo to change it.
 
-DroidNet only talks to SHADOW through the WCB. It never opens SHADOW's USB port, because that would reset SHADOW and drop the controllers. For installing DroidNet itself, see the [DroidNet wiki](https://github.com/travisccook/DroidNetSignalBooster-releases/wiki).
+The Signal Booster only talks to SHADOW through the WCB. It never opens SHADOW's USB port, because that would reset SHADOW and drop the controllers. For installing the Signal Booster itself, see the [Signal Booster wiki](https://github.com/travisccook/DroidNetSignalBooster-releases/wiki).
 
 ## Built-in combos
 
@@ -160,7 +160,7 @@ These are handled in the firmware and can't be remapped:
 | L1 or L2 held                       | Stops the foot motors                               |
 | Dome L1 + stick                     | Aims the front holoprojector ([holo aim](#holo-aim-the-dome-stick-steers-the-front-holo)) |
 
-Every other combo is yours to map in DroidNet.
+Every other combo is yours to map in the Signal Booster.
 
 ### Holo aim: the dome stick steers the front holo
 
