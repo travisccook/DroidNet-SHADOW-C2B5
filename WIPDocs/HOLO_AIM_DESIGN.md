@@ -43,7 +43,7 @@ One thing changed for a droid with aim on: L1 + the stick used to turn the dome 
 ```
 
 `<route>` is `SHADOW_HOLO_AIM_ROUTE` (`include/config.h`): how the WCB reaches the holo board.
-`";W2;S3"` is serial port 3 of WCB 2; `";W20"` is an ESP32 build of the board on the mesh as device 20.
+`";W2;S3"` is serial port 3 of WCB 2; `";W20,"` is an ESP32 build of the board on the mesh as device 20.
 `""`, the value in the repository, turns aim off. The build refuses a route that would make a bare line
 (the WCB would broadcast 20 lines a second to every board) or that holds `^` or `;T`.
 

@@ -52,7 +52,7 @@
 // reaches the holo board, put in front of every aim line:
 //   ";W2;S3"  the board is wired to serial port 3 of WCB 2
 //   ";S4"     it is on serial port 4 of SHADOW's own WCB
-//   ";W20"    it is on the mesh itself as device 20 (the ESP32 build of DroidNet-FlthyHPs)
+//   ";W20,"    it is on the mesh itself as device 20 (the ESP32 build of DroidNet-FlthyHPs)
 // "" turns holo aim off: L1 + the stick turns the dome, as it always did. The board needs a
 // DroidNet-FlthyHPs build with the aim command (F107/F108); an older one ignores the lines.
 #define SHADOW_HOLO_AIM_ROUTE ""

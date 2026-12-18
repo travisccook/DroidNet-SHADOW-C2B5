@@ -249,7 +249,7 @@ static void test_no_route_turns_it_off() {
 static void test_route_rules() {
     static_assert(holoAimRouteOk(""), "off");
     static_assert(holoAimRouteOk(";W2;S3"), "a serial port on another WCB");
-    static_assert(holoAimRouteOk(";W20"), "a mesh device");
+    static_assert(holoAimRouteOk(";W20,"), "a mesh device, as the droid writes it (;w15,#HLD)");
     static_assert(holoAimRouteOk(";S4"), "a serial port on SHADOW's own WCB");
     static_assert(!holoAimRouteOk("F"), "bare");
     static_assert(!holoAimRouteOk(";"), "nothing after the ;");
