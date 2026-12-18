@@ -55,7 +55,7 @@
 //   ";W20,"    it is on the mesh itself as device 20 (the ESP32 build of DroidNet-FlthyHPs)
 // "" turns holo aim off: L1 + the stick turns the dome, as it always did. The board needs a
 // DroidNet-FlthyHPs build with the aim command (F107/F108); an older one ignores the lines.
-#define SHADOW_HOLO_AIM_ROUTE ""
+#define SHADOW_HOLO_AIM_ROUTE ";W6,"
 
 // ---------------------------------------------------------------------------------------
 //                          PS3 Controller MAC Addresses
